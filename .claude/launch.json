@@ -1,0 +1,14 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "aarushi-website",
+      "runtimeExecutable": "/Users/aarushijaitly/.local/node-v20.18.0-darwin-x64/bin/npm",
+      "runtimeArgs": ["run", "dev"],
+      "port": 3000,
+      "env": {
+        "PATH": "/Users/aarushijaitly/.local/node-v20.18.0-darwin-x64/bin:/usr/local/bin:/usr/bin:/bin"
+      }
+    }
+  ]
+}
