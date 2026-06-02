@@ -1,6 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import Image from 'next/image'
 import {
   FileText,
   Shield,
@@ -29,13 +30,27 @@ export default function About() {
       <div className="max-w-6xl mx-auto px-6">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
 
-          {/* Left: Who I am */}
+          {/* Left: photo + Who I am */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           >
+            {/* Photo */}
+            <div className="mb-7">
+              <div className="w-20 h-20 rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-700/60 shadow-sm">
+                <Image
+                  src="/photo.jpg"
+                  alt="Aarushi Jaitly"
+                  width={80}
+                  height={80}
+                  className="w-full h-full object-cover object-top"
+                  priority
+                />
+              </div>
+            </div>
+
             <p className="text-violet-600 dark:text-violet-400 text-sm font-medium tracking-widest uppercase mb-3">
               About
             </p>

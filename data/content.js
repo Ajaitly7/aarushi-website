@@ -172,6 +172,27 @@ export const projects = [
   },
 ]
 
+export const education = [
+  {
+    school: 'Carnegie Mellon University',
+    degree: 'MS in Data Science & Public Policy',
+    concentration: 'AI Concentration',
+    period: '2024 – 2026',
+    location: 'Pittsburgh, PA',
+    notes: ['Cooper Fellow & Merit Scholar', 'NIST-Funded AI Safety Research', 'TA for graduate-level courses'],
+    current: true,
+  },
+  {
+    school: 'Undergraduate Institution',
+    degree: 'Bachelor of Commerce / Business',
+    concentration: '',
+    period: '2019 – 2022',
+    location: '',
+    notes: ['Founded social venture at 17', 'Recognized by India SME Forum & NCW India'],
+    current: false,
+  },
+]
+
 export const experience = [
   {
     company: 'Carnegie Mellon University',
