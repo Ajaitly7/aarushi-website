@@ -25,8 +25,8 @@ export const hero = {
 
 export const about = {
   paragraphs: [
-    "I'm a polymath who ships. MS in Data Science & Public Policy with an AI concentration at Carnegie Mellon — I do research, build startups, and work on problems that actually matter.",
-    "I've red-teamed frontier models for NIST, published at IEEE ICHI, and founded companies since I was 17. I'm drawn to the hard problems at the edge of AI capability and human consequence — where policy meets engineering and the stakes are real.",
+    "MS in Data Science and Public Policy with an AI concentration at Carnegie Mellon. I do research, build startups, and work on problems that actually matter.",
+    "I have red-teamed frontier models for NIST, published at IEEE ICHI, and founded companies since I was 17. I work at the hard problems at the intersection of AI capability and human consequence, where policy meets engineering and the stakes are real.",
   ],
 }
 
@@ -35,11 +35,6 @@ export const highlights = [
     icon: 'FileText',
     title: 'First Author, IEEE ICHI 2026',
     context: 'Multi-agent clinical AI safety paper',
-  },
-  {
-    icon: 'Sparkles',
-    title: 'Anthropic Fellows Program',
-    context: 'Personally invited via Constellation, Round 3',
   },
   {
     icon: 'Shield',
@@ -68,14 +63,7 @@ export const highlights = [
   },
 ]
 
-export const extracurriculars = [
-  {
-    icon: 'Trophy',
-    title: 'Poker Tournament Winner',
-    context: 'CMU · Earned a quant firm interview',
-  },
-  // Add more extracurricular items here
-]
+export const extracurriculars = []
 
 export const projects = [
   {
