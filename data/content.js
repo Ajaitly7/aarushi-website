@@ -8,7 +8,7 @@ export const siteConfig = {
   social: {
     email: 'mailto:aarushijaitly@gmail.com',
     linkedin: 'https://www.linkedin.com/in/aarushi-jaitly/',
-    github: 'https://github.com/Aarushijaitly',
+    github: 'https://github.com/Ajaitly7',
   },
 }
 
@@ -107,7 +107,7 @@ export const projects = [
       'Stress-testing LLM alignment in organizational hierarchy structures.',
     tags: ['Alignment', 'LLMs', 'Evals'],
     link: null,
-    githubUrl: null, // Private repository
+    githubUrl: 'https://github.com/Ajaitly7/AgentAlignmentWorkbenchnch',
     status: 'research',
   },
   {
@@ -131,6 +131,56 @@ export const projects = [
     pdfUrl: '/papers/gao-smartwatch-capstone.pdf',
     status: 'active',
     isCapstone: true,
+  },
+  {
+    featured: false,
+    title: 'LLM Red-Team Harness',
+    description:
+      'Open-source framework for adversarial red-teaming and safety evaluation of large language models — jailbreak, prompt injection, harmful content, bias and toxicity detection.',
+    tags: ['Python', 'Red-Teaming', 'LLM Safety', 'Evals'],
+    link: null,
+    githubUrl: 'https://github.com/Ajaitly7/llm-redteam-harness',
+    status: 'active',
+  },
+  {
+    featured: false,
+    title: 'Medical Chatbot',
+    description:
+      'AI-powered medical chatbot for symptom assessment and health information, built with retrieval-augmented generation over medical knowledge bases.',
+    tags: ['Python', 'RAG', 'Healthcare AI', 'NLP'],
+    link: null,
+    githubUrl: 'https://github.com/Ajaitly7/Medical-Chatbot',
+    status: 'research',
+  },
+  {
+    featured: false,
+    title: 'Anomaly Explainer',
+    description:
+      'Interpretability tool for surfacing and explaining anomalies in structured datasets — combines detection algorithms with natural-language explanations.',
+    tags: ['Python', 'Anomaly Detection', 'Explainability', 'ML'],
+    link: null,
+    githubUrl: 'https://github.com/Ajaitly7/anomaly-explainer',
+    status: 'active',
+  },
+  {
+    featured: false,
+    title: 'ML Fairness Auditor',
+    description:
+      'Automated auditing tool that measures and surfaces bias across protected attributes in machine learning models, with actionable mitigation suggestions.',
+    tags: ['Python', 'Fairness', 'Bias Detection', 'ML Auditing'],
+    link: null,
+    githubUrl: 'https://github.com/Ajaitly7/ml-fairness-auditor',
+    status: 'active',
+  },
+  {
+    featured: false,
+    title: 'Redteam Policy Analyzer',
+    description:
+      'Automated red-teaming pipeline that stress-tests AI policy documents and governance frameworks for loopholes, ambiguity, and adversarial exploitability.',
+    tags: ['Python', 'Policy AI', 'Red-Teaming', 'Governance'],
+    link: null,
+    githubUrl: 'https://github.com/Ajaitly7/redteam-policy-analyzer',
+    status: 'active',
   },
 ]
 
@@ -196,6 +246,6 @@ export const contact = {
   links: [
     { label: 'Email', href: 'mailto:aarushijaitly@gmail.com', icon: 'Mail' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/aarushi-jaitly/', icon: 'Linkedin' },
-    { label: 'GitHub', href: 'https://github.com/Aarushijaitly', icon: 'Github' },
+    { label: 'GitHub', href: 'https://github.com/Ajaitly7', icon: 'Github' },
   ],
 }
