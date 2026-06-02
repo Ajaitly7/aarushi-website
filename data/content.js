@@ -7,7 +7,7 @@ export const siteConfig = {
   ogImage: '/og.png',
   social: {
     email: 'mailto:aarushijaitly@gmail.com',
-    linkedin: 'https://www.linkedin.com/in/aarushi-jaitly/',
+    linkedin: 'https://www.linkedin.com/in/aarushijaitly/',
     github: 'https://github.com/Ajaitly7',
   },
 }
@@ -25,7 +25,7 @@ export const hero = {
 
 export const about = {
   paragraphs: [
-    "MS in Data Science and Public Policy with an AI concentration at Carnegie Mellon. I do research, build startups, and work on problems that actually matter.",
+    "MS in Data Science and Public Policy Management with an AI concentration at Carnegie Mellon. I do research, build startups, and work on problems that actually matter.",
     "I have red-teamed frontier models for NIST, published at IEEE ICHI, and founded companies since I was 17. I work at the hard problems at the intersection of AI capability and human consequence, where policy meets engineering and the stakes are real.",
   ],
 }
@@ -65,6 +65,86 @@ export const highlights = [
 
 export const extracurriculars = []
 
+export const education = [
+  {
+    school: 'Carnegie Mellon University',
+    degree: 'M.S. in Data Science & Public Policy Management',
+    concentration: 'Concentration: Artificial Intelligence',
+    period: 'Aug 2024 – May 2026',
+    location: 'Pittsburgh, PA',
+    notes: [
+      'Cooper Fellow & Merit Scholar',
+      'TA: Responsible AI & AI and Emerging Economies',
+      'RA: Dean Krishnan, Prof. Anand Rao, Prof. Rema Padman',
+      'NIST-Funded AI Safety Research (Award ID 60NANB24D231)',
+    ],
+    current: true,
+  },
+  {
+    school: 'Symbiosis International University',
+    degree: 'B.Sc. in Economics (Hons.)',
+    concentration: '',
+    period: 'Jul 2020 – May 2023',
+    location: 'Pune, India',
+    notes: [
+      'Founded social venture at 17',
+      'Recognized by India SME Forum & NCW India',
+    ],
+    current: false,
+  },
+]
+
+export const experience = [
+  {
+    company: 'Carnegie Mellon University',
+    role: 'Graduate Researcher & Teaching Assistant',
+    period: 'Aug 2024 – Present',
+    description:
+      'Led NIST-funded study benchmarking 5 frontier LLMs across 224 synthetic clinical profiles. Built physician-validated dual rubric and closed RAG pipeline (94% retrieval, 97% safety). TA for Responsible AI and AI & Emerging Economies.',
+    current: true,
+  },
+  {
+    company: 'NIST ARIA',
+    role: 'AI Safety Researcher',
+    period: 'Aug 2025 – Dec 2025',
+    description:
+      'Assessed 60+ vulnerabilities in production LLMs through adversarial testing; identified policy non-compliances across bias, fairness, safety, and explainability; translated findings into NIST AI RMF recommendations.',
+    current: false,
+  },
+  {
+    company: 'Fireblocks',
+    role: 'Product Policy Intern',
+    period: 'Jun 2025 – Aug 2025',
+    description:
+      'Developed policy recommendations across OCC, NIST, MiCA, and CFTC frameworks; enabled 90% faster executive decision-making on $20B+ digital asset custody market. Led cross-functional NIST standards proposal on MPC cryptography.',
+    current: false,
+  },
+  {
+    company: 'KKR (Tresvista)',
+    role: 'Investment Banking Analyst',
+    period: 'Dec 2023 – May 2024',
+    description:
+      'Sourced and evaluated 100+ investment opportunities across alternative assets and emerging markets; supported $500M in deal flow. Built driver-based financial models for deal screening.',
+    current: false,
+  },
+  {
+    company: 'KPMG',
+    role: 'Junior Consultant',
+    period: 'Jun 2023 – Nov 2023',
+    description:
+      'Identified $30M+ in growth opportunities across GIS, sustainable finance, and FMCG through 50+ market assessments using TAM analysis and competitive positioning.',
+    current: false,
+  },
+  {
+    company: 'Grant Thornton',
+    role: 'Consulting Intern',
+    period: 'May 2022 – Aug 2022',
+    description:
+      'Strategic research for 3 public sector clients. Developed data visualizations and narratives that increased stakeholder buy-in by 40%.',
+    current: false,
+  },
+]
+
 export const projects = [
   {
     featured: true,
@@ -74,46 +154,36 @@ export const projects = [
     tags: ['RAG', 'Claude', 'Next.js', 'Policy AI'],
     badge: 'YC & Alpha Labs Interest',
     link: null,
-    githubUrl: 'https://github.com/Aarushijaitly/regulus-ai',
+    githubUrl: 'https://github.com/Ajaitly7/regulus-ai',
     status: 'active',
   },
   {
     featured: true,
     title: 'Multi-Agent Sleep Disorder Diagnosis',
     description:
-      'NIST-funded research with UPMC collaboration. Multi-agent LLM pipeline for safe clinical decision support.',
+      'NIST-funded research with UPMC collaboration. Multi-agent LLM pipeline for safe clinical decision support — 224 synthetic patient profiles, physician-validated dual rubric, 94% retrieval and 97% safety scores.',
     tags: ['LangChain', 'ChromaDB', 'GPT-4o', 'Claude', 'Gemini'],
     badge: 'IEEE ICHI 2026',
     link: null,
-    githubUrl: null, // Private repository
+    githubUrl: null,
     status: 'published',
   },
   {
     featured: false,
-    title: 'Agent Alignment Evaluation Workbench',
+    title: 'LLM Red-Team Harness',
     description:
-      'Stress-testing LLM alignment in organizational hierarchy structures.',
-    tags: ['Alignment', 'LLMs', 'Evals'],
+      'Open-source adversarial evaluation framework across 7 risk vectors — jailbreak, prompt injection, privacy, harmful content, misinformation, cyber abuse, and bias. Provider-agnostic backend supporting OpenAI, Anthropic, and HuggingFace.',
+    tags: ['Python', 'Red-Teaming', 'LLM Safety', 'Apache 2.0'],
     link: null,
-    githubUrl: 'https://github.com/Ajaitly7/AgentAlignmentWorkbenchnch',
-    status: 'research',
+    githubUrl: 'https://github.com/Ajaitly7/llm-redteam-harness',
+    status: 'active',
   },
   {
     featured: false,
-    title: 'CMU × Oxford Mental Health AI',
+    title: 'GAO Consumer Health Data Privacy',
     description:
-      'Safe AI platform for mental health support with Oxford AI Ethics collaboration.',
-    tags: ['AI Safety', 'Mental Health', 'Ethics'],
-    link: null,
-    githubUrl: null, // Private repository
-    status: 'research',
-  },
-  {
-    featured: false,
-    title: 'GAO Smartwatch Technology Assessment',
-    description:
-      'CMU capstone in collaboration with the U.S. Government Accountability Office. Policy analysis and technical assessment of consumer smartwatch health monitoring capabilities and regulatory implications.',
-    tags: ['Policy', 'GAO', 'Health Tech', 'CMU Capstone'],
+      'GAO-sponsored multi-regime regulatory gap analysis across 10+ frameworks (HIPAA, GDPR, NIST AI RMF, CCPA) examining the biometric data lifecycle across consumer wearables — producing governance recommendations for Congress on consent reform.',
+    tags: ['Policy', 'GAO', 'Health Tech', 'Regulatory Analysis'],
     link: null,
     githubUrl: null,
     pdfUrl: '/papers/gao-smartwatch-capstone.pdf',
@@ -122,19 +192,29 @@ export const projects = [
   },
   {
     featured: false,
-    title: 'LLM Red-Team Harness',
+    title: 'Agent Alignment Evaluation Workbench',
     description:
-      'Open-source framework for adversarial red-teaming and safety evaluation of large language models — jailbreak, prompt injection, harmful content, bias and toxicity detection.',
-    tags: ['Python', 'Red-Teaming', 'LLM Safety', 'Evals'],
+      'Stress-testing LLM alignment in organizational hierarchy structures — evaluating how authority, role framing, and multi-agent dynamics affect model compliance and safety boundaries.',
+    tags: ['Alignment', 'LLMs', 'Evals'],
     link: null,
-    githubUrl: 'https://github.com/Ajaitly7/llm-redteam-harness',
-    status: 'active',
+    githubUrl: 'https://github.com/Ajaitly7/AgentAlignmentWorkbenchnch',
+    status: 'research',
+  },
+  {
+    featured: false,
+    title: 'CMU x Oxford Mental Health AI',
+    description:
+      'Safe AI platform for mental health support developed in collaboration with Oxford AI Ethics — focused on harm prevention, appropriate escalation, and responsible conversational design.',
+    tags: ['AI Safety', 'Mental Health', 'Ethics'],
+    link: null,
+    githubUrl: null,
+    status: 'research',
   },
   {
     featured: false,
     title: 'Medical Chatbot',
     description:
-      'AI-powered medical chatbot for symptom assessment and health information, built with retrieval-augmented generation over medical knowledge bases.',
+      'AI-powered medical chatbot for symptom assessment and health information, built with retrieval-augmented generation over curated medical knowledge bases.',
     tags: ['Python', 'RAG', 'Healthcare AI', 'NLP'],
     link: null,
     githubUrl: 'https://github.com/Ajaitly7/Medical-Chatbot',
@@ -144,7 +224,7 @@ export const projects = [
     featured: false,
     title: 'Anomaly Explainer',
     description:
-      'Interpretability tool for surfacing and explaining anomalies in structured datasets — combines detection algorithms with natural-language explanations.',
+      'Interpretability tool for surfacing and explaining anomalies in structured datasets — combines detection algorithms with natural-language explanations for non-technical stakeholders.',
     tags: ['Python', 'Anomaly Detection', 'Explainability', 'ML'],
     link: null,
     githubUrl: 'https://github.com/Ajaitly7/anomaly-explainer',
@@ -154,7 +234,7 @@ export const projects = [
     featured: false,
     title: 'ML Fairness Auditor',
     description:
-      'Automated auditing tool that measures and surfaces bias across protected attributes in machine learning models, with actionable mitigation suggestions.',
+      'Automated auditing tool that measures and surfaces bias across protected attributes in ML models, with actionable mitigation suggestions aligned to NIST AI RMF principles.',
     tags: ['Python', 'Fairness', 'Bias Detection', 'ML Auditing'],
     link: null,
     githubUrl: 'https://github.com/Ajaitly7/ml-fairness-auditor',
@@ -169,65 +249,6 @@ export const projects = [
     link: null,
     githubUrl: 'https://github.com/Ajaitly7/redteam-policy-analyzer',
     status: 'active',
-  },
-]
-
-export const education = [
-  {
-    school: 'Carnegie Mellon University',
-    degree: 'MS in Data Science & Public Policy',
-    concentration: 'AI Concentration',
-    period: '2024 – 2026',
-    location: 'Pittsburgh, PA',
-    notes: ['Cooper Fellow & Merit Scholar', 'NIST-Funded AI Safety Research', 'TA for graduate-level courses'],
-    current: true,
-  },
-  {
-    school: 'Undergraduate Institution',
-    degree: 'Bachelor of Commerce / Business',
-    concentration: '',
-    period: '2019 – 2022',
-    location: '',
-    notes: ['Founded social venture at 17', 'Recognized by India SME Forum & NCW India'],
-    current: false,
-  },
-]
-
-export const experience = [
-  {
-    company: 'Carnegie Mellon University',
-    role: 'Researcher & Teaching Assistant',
-    period: '2024 – Present',
-    description: 'NIST-funded AI safety research. TA for graduate-level courses.',
-    current: true,
-  },
-  {
-    company: 'Fireblocks',
-    role: 'Policy Intern',
-    period: '2024',
-    description: 'First-ever policy intern at the digital asset security firm.',
-    current: false,
-  },
-  {
-    company: 'KKR – Tresvista',
-    role: 'Financial Analyst',
-    period: '2023',
-    description: 'Private equity analysis and portfolio reporting.',
-    current: false,
-  },
-  {
-    company: 'KPMG',
-    role: 'Consultant',
-    period: '2022',
-    description: 'Consulting engagements across financial services clients.',
-    current: false,
-  },
-  {
-    company: 'Grant Thornton',
-    role: 'Associate',
-    period: '2022',
-    description: 'Audit and advisory for mid-market clients.',
-    current: false,
   },
 ]
 
@@ -254,7 +275,7 @@ export const contact = {
   line: "Building something interesting? Let's talk.",
   links: [
     { label: 'Email', href: 'mailto:aarushijaitly@gmail.com', icon: 'Mail' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/aarushi-jaitly/', icon: 'Linkedin' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/aarushijaitly/', icon: 'Linkedin' },
     { label: 'GitHub', href: 'https://github.com/Ajaitly7', icon: 'Github' },
   ],
 }
