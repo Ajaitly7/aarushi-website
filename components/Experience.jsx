@@ -17,7 +17,7 @@ export default function Experience() {
           <p className="text-violet-600 dark:text-violet-400 text-sm font-medium tracking-widest uppercase mb-3">
             Career
           </p>
-          <h2 className="text-3xl md:text-4xl font-bold text-zinc-900 dark:text-zinc-50">
+          <h2 className="font-display text-4xl md:text-5xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50">
             Experience
           </h2>
         </motion.div>
@@ -66,6 +66,18 @@ export default function Experience() {
                   <p className="text-zinc-400 dark:text-zinc-600 text-xs leading-relaxed">
                     {item.description}
                   </p>
+                )}
+                {item.skills && item.skills.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5 mt-3">
+                    {item.skills.map((skill, j) => (
+                      <span
+                        key={j}
+                        className="text-[11px] font-medium text-violet-700 dark:text-violet-300 bg-violet-50 dark:bg-violet-500/10 border border-violet-200/70 dark:border-violet-500/20 px-2 py-0.5 rounded-full"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
                 )}
               </div>
             </motion.div>

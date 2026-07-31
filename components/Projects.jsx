@@ -42,12 +42,12 @@ export default function Projects() {
           <p className="text-violet-600 dark:text-violet-400 text-sm font-medium tracking-widest uppercase mb-3">
             Work
           </p>
-          <h2 className="text-3xl md:text-4xl font-bold text-zinc-900 dark:text-zinc-50">
-            Projects
+          <h2 className="font-display text-4xl md:text-5xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50">
+            Things I've <span className="text-gradient">built</span>
           </h2>
         </motion.div>
 
-        {/* Featured — 2-col large cards */}
+        {/* Featured, 2-col large cards */}
         <div className="mb-5">
           <h3 className="text-xs font-semibold text-zinc-400 dark:text-zinc-600 uppercase tracking-widest mb-6 flex items-center gap-3">
             <Star className="w-3.5 h-3.5 text-violet-500" />
@@ -66,11 +66,14 @@ export default function Projects() {
               <motion.div
                 key={i}
                 variants={cardVariants}
-                className="group p-7 rounded-2xl border border-zinc-200 dark:border-zinc-800/60 bg-white dark:bg-zinc-900/40 hover:bg-zinc-50 dark:hover:bg-zinc-900/70 hover:border-violet-300 dark:hover:border-violet-500/25 hover:shadow-xl dark:hover:shadow-violet-500/5 transition-all duration-300 hover:-translate-y-0.5 flex flex-col"
+                className="group relative p-8 rounded-2xl border border-zinc-200 dark:border-zinc-800/60 bg-white dark:bg-zinc-900/40 hover:bg-zinc-50 dark:hover:bg-zinc-900/70 hover:border-violet-300 dark:hover:border-violet-500/30 hover:shadow-2xl dark:hover:shadow-violet-500/10 transition-all duration-300 hover:-translate-y-1 flex flex-col overflow-hidden"
               >
+                {/* gradient accent bar */}
+                <span className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-violet-500 via-fuchsia-500 to-pop opacity-70 group-hover:opacity-100 transition-opacity" />
+
                 <div className="flex items-start justify-between gap-3 mb-5">
                   {project.badge && (
-                    <span className="inline-block text-xs font-medium text-violet-600 dark:text-violet-400 bg-violet-50 dark:bg-violet-500/10 border border-violet-200 dark:border-violet-500/20 px-2.5 py-1 rounded-full">
+                    <span className="inline-block text-xs font-semibold text-violet-600 dark:text-violet-400 bg-violet-50 dark:bg-violet-500/10 border border-violet-200 dark:border-violet-500/20 px-2.5 py-1 rounded-full">
                       {project.badge}
                     </span>
                   )}
@@ -79,7 +82,7 @@ export default function Projects() {
                   </span>
                 </div>
 
-                <h3 className="text-xl font-bold text-zinc-900 dark:text-zinc-50 mb-3">
+                <h3 className="font-display text-2xl font-bold text-zinc-900 dark:text-zinc-50 mb-3">
                   {project.title}
                 </h3>
 
@@ -123,10 +126,10 @@ export default function Projects() {
           </motion.div>
         </div>
 
-        {/* Others — 3-col smaller cards */}
+        {/* Others, 3-col smaller cards */}
         <div className="mt-10">
           <h3 className="text-xs font-semibold text-zinc-400 dark:text-zinc-600 uppercase tracking-widest mb-6 flex items-center gap-3">
-            <span>More Projects</span>
+            <span>Open Source &amp; Safety Tools</span>
             <span className="h-px flex-1 bg-zinc-200 dark:bg-zinc-800" />
           </h3>
 

@@ -18,16 +18,16 @@ export default function Education() {
           <p className="text-violet-600 dark:text-violet-400 text-sm font-medium tracking-widest uppercase mb-3">
             Academic
           </p>
-          <h2 className="text-3xl md:text-4xl font-bold text-zinc-900 dark:text-zinc-50">
+          <h2 className="font-display text-4xl md:text-5xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50">
             Education
           </h2>
         </motion.div>
 
         <div className="max-w-3xl relative">
-          {/* Vertical line */}
-          <div className="absolute left-[7px] top-2 bottom-2 w-px bg-zinc-200 dark:bg-zinc-800" />
+          {/* Vertical gradient line */}
+          <div className="absolute left-[9px] top-3 bottom-3 w-[2px] bg-gradient-to-b from-violet-500 via-fuchsia-500/60 to-transparent" />
 
-          <div className="space-y-10">
+          <div className="space-y-8">
             {education.map((item, i) => (
               <motion.div
                 key={i}
@@ -38,16 +38,21 @@ export default function Education() {
                 className="flex gap-8"
               >
                 {/* Dot */}
-                <div className="relative flex-shrink-0 mt-1.5">
-                  <div className={`w-3.5 h-3.5 rounded-full border-2 ${
+                <div className="relative flex-shrink-0 mt-1">
+                  {item.current && (
+                    <span className="absolute -inset-1 rounded-full bg-violet-500/30 animate-ping" />
+                  )}
+                  <div className={`relative w-5 h-5 rounded-full border-2 flex items-center justify-center ${
                     item.current
-                      ? 'bg-violet-500 border-violet-500'
+                      ? 'bg-gradient-to-br from-violet-500 to-fuchsia-500 border-transparent'
                       : 'bg-white dark:bg-zinc-900 border-zinc-300 dark:border-zinc-600'
-                  }`} />
+                  }`}>
+                    {item.current && <span className="w-1.5 h-1.5 rounded-full bg-white" />}
+                  </div>
                 </div>
 
                 {/* Content */}
-                <div className="flex-1 pb-2">
+                <div className="flex-1 pb-2 rounded-2xl border border-transparent hover:border-zinc-200 dark:hover:border-zinc-800/60 hover:bg-zinc-50/60 dark:hover:bg-zinc-900/30 -mx-4 px-4 pt-1 transition-all duration-300">
                   <div className="flex flex-wrap items-center gap-2 mb-1">
                     <h3 className="text-zinc-900 dark:text-zinc-100 font-semibold text-base">
                       {item.school}
@@ -66,9 +71,15 @@ export default function Education() {
                     )}
                   </p>
 
-                  <p className={`text-sm mb-4 ${item.current ? 'text-violet-600 dark:text-violet-400' : 'text-zinc-400 dark:text-zinc-600'}`}>
-                    {item.period}{item.location && ` · ${item.location}`}
+                  <p className={`text-sm mb-3 ${item.current ? 'text-violet-600 dark:text-violet-400' : 'text-zinc-400 dark:text-zinc-600'}`}>
+                    {item.period}
                   </p>
+
+                  {item.blurb && (
+                    <p className="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed mb-4 max-w-2xl">
+                      {item.blurb}
+                    </p>
+                  )}
 
                   {item.notes && item.notes.length > 0 && (
                     <div className="flex flex-wrap gap-2">

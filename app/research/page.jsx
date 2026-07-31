@@ -3,7 +3,7 @@ import { ArrowLeft, ExternalLink, Download, FileText } from 'lucide-react'
 import { research, siteConfig } from '@/data/content'
 
 export const metadata = {
-  title: `Published Research — ${siteConfig.name}`,
+  title: `Published Research · ${siteConfig.name}`,
   description: 'Published papers, essays, and research notes by Aarushi Jaitly.',
 }
 

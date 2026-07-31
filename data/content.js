@@ -1,8 +1,8 @@
 export const siteConfig = {
   name: 'Aarushi Jaitly',
-  title: 'Aarushi Jaitly — AI Safety Researcher & Founder',
+  title: 'Aarushi Jaitly · AI Safety Researcher & Founder',
   description:
-    'AI safety researcher, builder, and founder. MS in Data Science & Public Policy at Carnegie Mellon.',
+    'AI safety researcher, founder, and policy builder. I red-team frontier models, shape AI governance, and build the tools that keep AI accountable. MS at Carnegie Mellon.',
   url: 'https://aarushijaitly.com',
   ogImage: '/og.png',
   social: {
@@ -13,53 +13,107 @@ export const siteConfig = {
 }
 
 export const hero = {
-  name: 'Aarushi Jaitly.',
+  name: 'Aarushi Jaitly',
+  roles: [
+    'Red-teaming frontier models',
+    'Building Regulus AI',
+    'Shaping AI policy',
+    'Making AI accountable',
+    'Researching AI safety',
+  ],
   tagline: 'AI safety researcher. Builder. Founder.',
   description:
-    'I work at the intersection of policy, AI safety, and product — building at the frontier of what actually matters.',
+    'I work at the intersection of AI safety, policy, and product, building at the frontier of what actually matters.',
   ctas: [
     { label: 'See my work', href: '#projects', primary: true },
     { label: 'Get in touch', href: '#contact', primary: false },
   ],
 }
 
+export const marqueeItems = [
+  'AI Safety',
+  'Red-Teaming',
+  'Frontier Model Evals',
+  'AI Governance',
+  'NIST AI RMF',
+  'EU AI Act',
+  'IEEE ICHI 2026',
+  'Founder',
+  'RAG Systems',
+  'Multi-Agent Systems',
+  'Carnegie Mellon',
+  'Regulatory Intelligence',
+]
+
+// Three pillars
+export const focusAreas = [
+  {
+    icon: 'ShieldAlert',
+    kicker: '01',
+    title: 'Red-Teaming & Evals',
+    body:
+      'I break frontier models on purpose: adversarial testing across jailbreaks, bias, and safety to surface how they fail before anyone else does.',
+    tags: ['Adversarial Testing', 'LLM Evals', 'TEVV'],
+  },
+  {
+    icon: 'Scale',
+    kicker: '02',
+    title: 'AI Policy & Governance',
+    body:
+      'I translate technical risk into governance, mapping frameworks like the NIST AI RMF and EU AI Act into real recommendations for regulators and enterprises.',
+    tags: ['NIST AI RMF', 'EU AI Act', 'Governance Gap Analysis'],
+  },
+  {
+    icon: 'Wrench',
+    kicker: '03',
+    title: 'Building Safety Tools',
+    body:
+      'I ship the tooling that makes AI accountable, from open-source red-team harnesses to a solo-built regulatory intelligence platform.',
+    tags: ['RAG Pipelines', 'Multi-Agent Systems', 'Python'],
+  },
+]
+
 export const about = {
+  greeting: "Hi, I'm Aarushi.",
+  headline: 'I work in AI safety.',
   paragraphs: [
-    "MS in Data Science and Public Policy Management with an AI concentration at Carnegie Mellon. I do research, build startups, and work on problems that actually matter.",
-    "I have red-teamed frontier models for NIST, published at IEEE ICHI, and founded companies since I was 17. I work at the hard problems at the intersection of AI capability and human consequence, where policy meets engineering and the stakes are real.",
+    "Which mostly means I spend my days trying to break frontier models on purpose, red-teaming them for the ways they fail, then writing the policy and building the tools that make them safer before they reach the rest of us.",
+    "Researcher by training, founder by instinct, policy nerd by conviction. I live where AI capability meets human consequence, and the stakes are real.",
   ],
+  receiptsLabel: 'The receipts',
 }
 
+// Shown as "credentials" under the intro
 export const highlights = [
   {
     icon: 'FileText',
-    title: 'First Author, IEEE ICHI 2026',
-    context: 'Multi-agent clinical AI safety paper',
+    title: 'First-Author Paper, IEEE ICHI 2026',
+    context: 'Multi-agent clinical AI safety (submitted)',
   },
   {
-    icon: 'Shield',
-    title: 'NIST ARIA Contributor',
-    context: 'Red-teaming frontier AI models',
-  },
-  {
-    icon: 'Award',
-    title: 'Cooper Fellow + Merit Scholar',
-    context: 'Carnegie Mellon, 2024–26',
-  },
-  {
-    icon: 'FlaskConical',
-    title: 'NIST-Funded AI Safety Research',
-    context: 'Selected by Dean Ramayya Krishnan',
-  },
-  {
-    icon: 'Globe',
-    title: 'Oxford AI Ethics Collaboration',
-    context: 'Safe mental health AI platform',
+    icon: 'ShieldAlert',
+    title: 'NIST AI Red-Teaming',
+    context: 'Assessed 60+ vulnerabilities in production LLMs',
   },
   {
     icon: 'Rocket',
-    title: 'Founded Social Venture at 17',
-    context: 'Recognized by India SME Forum + NCW India',
+    title: 'Founder, Regulus AI',
+    context: 'Solo-built regulatory intelligence platform',
+  },
+  {
+    icon: 'Award',
+    title: 'Cooper Fellow & Merit Scholar',
+    context: 'Awards that funded my education at Carnegie Mellon',
+  },
+  {
+    icon: 'Scale',
+    title: 'GAO Policy Researcher',
+    context: '5 congressional recommendations on data privacy',
+  },
+  {
+    icon: 'GraduationCap',
+    title: 'BlueDot Technical AI Safety',
+    context: 'Alignment, interpretability & evals curriculum',
   },
 ]
 
@@ -72,11 +126,13 @@ export const education = [
     concentration: 'Concentration: Artificial Intelligence',
     period: 'Aug 2024 – May 2026',
     location: 'Pittsburgh, PA',
+    blurb:
+      'A Cooper Fellowship and a Merit Scholarship from Carnegie Mellon fully funded my graduate education, backing my move into AI safety research.',
     notes: [
       'Cooper Fellow & Merit Scholar',
       'TA: Responsible AI & AI and Emerging Economies',
       'RA: Dean Krishnan, Prof. Anand Rao, Prof. Rema Padman',
-      'NIST-Funded AI Safety Research (Award ID 60NANB24D231)',
+      'NIST-Funded AI Safety Research (Award 60NANB24D231)',
     ],
     current: true,
   },
@@ -86,83 +142,132 @@ export const education = [
     concentration: '',
     period: 'Jul 2020 – May 2023',
     location: 'Pune, India',
-    notes: [
-      'Founded social venture at 17',
-      'Recognized by India SME Forum & NCW India',
-    ],
+    blurb: '',
+    notes: [],
     current: false,
   },
 ]
 
 export const experience = [
   {
-    company: 'Carnegie Mellon University',
-    role: 'Graduate Researcher & Teaching Assistant',
-    period: 'Aug 2024 – Present',
+    company: 'TrustModel.ai',
+    role: 'AI Safety Researcher',
+    period: 'Jul 2026 – Present',
     description:
-      'Led NIST-funded study benchmarking 5 frontier LLMs across 224 synthetic clinical profiles. Built physician-validated dual rubric and closed RAG pipeline (94% retrieval, 97% safety). TA for Responsible AI and AI & Emerging Economies.',
+      'Advise on go-to-market and sector strategy for an AI assurance platform, engaging federal, state, and healthcare stakeholders. Translate a 10-dimension, ~6-7M-prompt AI evaluation methodology (safety, bias, robustness, compliance) into board and product-ready deliverables that certify enterprise AI systems for risk and compliance.',
+    skills: ['AI Assurance', 'Model Evaluation', 'Go-to-Market', 'Risk & Compliance'],
     current: true,
   },
   {
-    company: 'NIST ARIA',
-    role: 'AI Safety Researcher',
-    period: 'Aug 2025 – Dec 2025',
+    company: 'Regulus AI',
+    role: 'Founder',
+    period: 'Dec 2025 – Present',
     description:
-      'Assessed 60+ vulnerabilities in production LLMs through adversarial testing; identified policy non-compliances across bias, fairness, safety, and explainability; translated findings into NIST AI RMF recommendations.',
+      'Founded a solo-built, AI-powered regulatory intelligence platform that monitors legislation, agency rulemaking, and enforcement guidance across jurisdictions and scores each signal by risk. Architected a RAG reasoning pipeline (Claude) generating audience-tailored executive briefs in seconds, replacing a 72-hour research lag and $150K+/yr in outside counsel.',
+    skills: ['RAG', 'Claude', 'Next.js', 'Reg-Tech', 'Product'],
+    current: true,
+  },
+  {
+    company: 'Carnegie Mellon University',
+    role: 'Graduate Researcher, Multi-Agent Clinical AI (DEDICATE)',
+    period: 'Aug 2024 – Present',
+    description:
+      'Secured NIST-backed funding to build DEDICATE, an 8-agent LLM diagnostic system routing sleep-disorder cases. Architected a five-layer LangChain + ChromaDB RAG pipeline with a 224-persona generator, achieving 87.8% faithfulness, 94% retrieval accuracy, and a 100% safety pass rate on a physician-validated rubric across 1,000+ patient cases.',
+    skills: ['Multi-Agent Systems', 'LangChain', 'ChromaDB', 'TEVV', 'Clinical AI'],
+    current: true,
+  },
+  {
+    company: 'Government Accountability Office (GAO)',
+    role: 'Privacy & AI Governance Researcher (Contract)',
+    period: 'Jan 2026 – May 2026',
+    description:
+      'Led a CMU capstone research contract with GAO analyzing 10+ privacy and AI governance frameworks (HIPAA, GDPR, NIST AI RMF, FTC Act, COPPA, CCPA) and 16+ manufacturer policies. Synthesized 30+ sources and 15+ stakeholder interviews into a risk-assessment framework, authoring 5 congressional policy recommendations delivered to GAO leadership.',
+    skills: ['AI Governance', 'HIPAA / GDPR', 'NIST AI RMF', 'Policy Analysis'],
     current: false,
   },
   {
     company: 'Fireblocks',
     role: 'Product Policy Intern',
-    period: 'Jun 2025 – Aug 2025',
+    period: 'Jun 2025 – Sep 2025',
     description:
-      'Developed policy recommendations across OCC, NIST, MiCA, and CFTC frameworks; enabled 90% faster executive decision-making on $20B+ digital asset custody market. Led cross-functional NIST standards proposal on MPC cryptography.',
+      'Benchmarked 6+ competitor custody platforms into a competitive brief presented to C-suite, shaping a $20B+ market-entry strategy. Mapped 4 regulatory frameworks into a risk/opportunity matrix, and worked directly with Google, Coinbase, and Stanford on a NIST standards proposal (IR 8214C).',
+    skills: ['Product Policy', 'Regulatory Strategy', 'NIST IR 8214C', 'Market Analysis'],
     current: false,
   },
   {
-    company: 'KKR (Tresvista)',
+    company: 'KKR (via TresVista)',
     role: 'Investment Banking Analyst',
-    period: 'Dec 2023 – May 2024',
+    period: 'Nov 2023 – Jul 2024',
     description:
-      'Sourced and evaluated 100+ investment opportunities across alternative assets and emerging markets; supported $500M in deal flow. Built driver-based financial models for deal screening.',
+      'Sourced and evaluated 100+ alternative-asset opportunities supporting $500M in deal flow. Built DCF, comparable-company, and underwriting models improving valuation accuracy by 7-15%.',
+    skills: ['DCF Modeling', 'Valuation', 'Due Diligence'],
     current: false,
   },
   {
     company: 'KPMG',
     role: 'Junior Consultant',
-    period: 'Jun 2023 – Nov 2023',
+    period: 'May 2023 – Nov 2023',
     description:
-      'Identified $30M+ in growth opportunities across GIS, sustainable finance, and FMCG through 50+ market assessments using TAM analysis and competitive positioning.',
+      'Built 50+ market assessments across geospatial, sustainable finance, and FMCG, identifying $30M+ in growth opportunities via TAM analysis and competitive positioning.',
+    skills: ['Market Assessment', 'TAM Analysis', 'Strategy'],
     current: false,
   },
   {
     company: 'Grant Thornton',
     role: 'Consulting Intern',
-    period: 'May 2022 – Aug 2022',
+    period: 'May 2022 – May 2023',
     description:
-      'Strategic research for 3 public sector clients. Developed data visualizations and narratives that increased stakeholder buy-in by 40%.',
+      'Designed a digital-transformation roadmap for 3 government services impacting 10K+ citizens, grounded in stakeholder interviews with program leads.',
+    skills: ['Digital Transformation', 'Stakeholder Research'],
     current: false,
   },
 ]
 
+// Reverse-chronological achievements & recognition
+export const achievements = [
+  {
+    title: 'First-author paper submitted to IEEE ICHI 2026',
+    detail:
+      'Multi-agent AI frameworks for clinical diagnosis, funded by NIST (Federal Award 60NANB24D231) and CMU AIMSEC.',
+  },
+  {
+    title: 'Co-authored a NIST standards proposal (IR 8214C)',
+    detail:
+      'Worked directly with Google, Coinbase, and Stanford on MPC cryptography standards.',
+  },
+  {
+    title: 'Founded Regulus AI',
+    detail: 'A solo-built, AI-powered regulatory intelligence platform.',
+  },
+  {
+    title: 'Cooper Fellow & Merit Scholar, Carnegie Mellon',
+    detail: 'Competitive awards that fully funded my graduate education.',
+  },
+  {
+    title: 'Secured NIST-backed research funding with UPMC',
+    detail: 'To build DEDICATE, an 8-agent clinical diagnostic system.',
+  },
+]
+
+// Flagship builds
 export const projects = [
   {
     featured: true,
     title: 'Regulus AI',
     description:
-      'Regulatory intelligence platform for crypto and financial services. RAG pipeline with Claude reasoning layer, deployed on Vercel.',
-    tags: ['RAG', 'Claude', 'Next.js', 'Policy AI'],
-    badge: 'YC & Alpha Labs Interest',
+      'Solo-built regulatory intelligence platform monitoring legislation, agency rulemaking, and enforcement across jurisdictions, scoring each signal by risk. A RAG reasoning pipeline (Claude) turns a 72-hour research lag into executive briefs in seconds.',
+    tags: ['RAG', 'Claude', 'Next.js', 'Reg-Tech'],
+    badge: 'Founder',
     link: null,
     githubUrl: 'https://github.com/Ajaitly7/regulus-ai',
     status: 'active',
   },
   {
     featured: true,
-    title: 'Multi-Agent Sleep Disorder Diagnosis',
+    title: 'DEDICATE, Multi-Agent Clinical AI',
     description:
-      'NIST-funded research with UPMC collaboration. Multi-agent LLM pipeline for safe clinical decision support — 224 synthetic patient profiles, physician-validated dual rubric, 94% retrieval and 97% safety scores.',
-    tags: ['LangChain', 'ChromaDB', 'GPT-4o', 'Claude', 'Gemini'],
+      'NIST-funded, 8-agent LLM diagnostic system for sleep disorders, built with UPMC. A five-layer LangChain + ChromaDB RAG pipeline and a 224-persona generator reach 87.8% faithfulness, 94% retrieval, and a 100% safety pass rate across 1,000+ cases.',
+    tags: ['LangChain', 'ChromaDB', 'Multi-Agent', 'TEVV'],
     badge: 'IEEE ICHI 2026',
     link: null,
     githubUrl: null,
@@ -170,84 +275,42 @@ export const projects = [
   },
   {
     featured: false,
+    title: 'Agent Alignment Evaluation Workbench',
+    description:
+      'Fully local tool (Streamlit + Ollama/Qwen3) evaluating AI-agent alignment inside simulated org hierarchies, scoring responses on the RICE framework (Robustness, Interpretability, Controllability, Ethicality). Behavioral flagging auto-detects deception, power-seeking, and self-preservation.',
+    tags: ['Alignment', 'RICE', 'FAISS + BM25', 'Evals'],
+    link: null,
+    githubUrl: 'https://github.com/Ajaitly7/AgentAlignmentWorkbench',
+    status: 'active',
+  },
+  {
+    featured: false,
     title: 'LLM Red-Team Harness',
     description:
-      'Open-source adversarial evaluation framework across 7 risk vectors — jailbreak, prompt injection, privacy, harmful content, misinformation, cyber abuse, and bias. Provider-agnostic backend supporting OpenAI, Anthropic, and HuggingFace.',
-    tags: ['Python', 'Red-Teaming', 'LLM Safety', 'Apache 2.0'],
+      'Open-source, provider-agnostic framework (OpenAI, Anthropic, HuggingFace) for adversarial LLM evaluation across jailbreak, prompt injection, privacy leakage, harmful instructions, misinformation, and bias, with a modular, severity-tiered scoring architecture.',
+    tags: ['Python', 'Red-Teaming', 'LLM Safety', 'Open Source'],
     link: null,
     githubUrl: 'https://github.com/Ajaitly7/llm-redteam-harness',
     status: 'active',
   },
   {
     featured: false,
-    title: 'GAO Consumer Health Data Privacy',
+    title: 'Red-Team Policy Analyzer',
     description:
-      'GAO-sponsored multi-regime regulatory gap analysis across 10+ frameworks (HIPAA, GDPR, NIST AI RMF, CCPA) examining the biometric data lifecycle across consumer wearables — producing governance recommendations for Congress on consent reform.',
-    tags: ['Policy', 'GAO', 'Health Tech', 'Regulatory Analysis'],
+      'Python/SQL pipeline generating adversarial prompt variations across 5 jailbreak framing patterns and 15+ attack vectors spanning a 5-domain harm taxonomy, surfacing policy coverage gaps where over 30% of variations return unsafe.',
+    tags: ['Python', 'Policy AI', 'Red-Teaming', 'Governance'],
     link: null,
-    githubUrl: null,
-    pdfUrl: '/papers/gao-smartwatch-capstone.pdf',
-    status: 'active',
-    isCapstone: true,
-  },
-  {
-    featured: false,
-    title: 'Agent Alignment Evaluation Workbench',
-    description:
-      'Stress-testing LLM alignment in organizational hierarchy structures — evaluating how authority, role framing, and multi-agent dynamics affect model compliance and safety boundaries.',
-    tags: ['Alignment', 'LLMs', 'Evals'],
-    link: null,
-    githubUrl: 'https://github.com/Ajaitly7/AgentAlignmentWorkbenchnch',
-    status: 'research',
-  },
-  {
-    featured: false,
-    title: 'CMU x Oxford Mental Health AI',
-    description:
-      'Safe AI platform for mental health support developed in collaboration with Oxford AI Ethics — focused on harm prevention, appropriate escalation, and responsible conversational design.',
-    tags: ['AI Safety', 'Mental Health', 'Ethics'],
-    link: null,
-    githubUrl: null,
-    status: 'research',
-  },
-  {
-    featured: false,
-    title: 'Medical Chatbot',
-    description:
-      'AI-powered medical chatbot for symptom assessment and health information, built with retrieval-augmented generation over curated medical knowledge bases.',
-    tags: ['Python', 'RAG', 'Healthcare AI', 'NLP'],
-    link: null,
-    githubUrl: 'https://github.com/Ajaitly7/Medical-Chatbot',
-    status: 'research',
-  },
-  {
-    featured: false,
-    title: 'Anomaly Explainer',
-    description:
-      'Interpretability tool for surfacing and explaining anomalies in structured datasets — combines detection algorithms with natural-language explanations for non-technical stakeholders.',
-    tags: ['Python', 'Anomaly Detection', 'Explainability', 'ML'],
-    link: null,
-    githubUrl: 'https://github.com/Ajaitly7/anomaly-explainer',
+    githubUrl: 'https://github.com/Ajaitly7/redteam-policy-analyzer',
     status: 'active',
   },
   {
     featured: false,
     title: 'ML Fairness Auditor',
     description:
-      'Automated auditing tool that measures and surfaces bias across protected attributes in ML models, with actionable mitigation suggestions aligned to NIST AI RMF principles.',
+      'Python/SQLite pipeline training and auditing three classifiers on the UCI Adult Income dataset (48,842 samples) for bias across sex, race, and age, operationalizing demographic parity, disparate impact, equalized odds, and calibration error with significance testing.',
     tags: ['Python', 'Fairness', 'Bias Detection', 'ML Auditing'],
     link: null,
     githubUrl: 'https://github.com/Ajaitly7/ml-fairness-auditor',
-    status: 'active',
-  },
-  {
-    featured: false,
-    title: 'Redteam Policy Analyzer',
-    description:
-      'Automated red-teaming pipeline that stress-tests AI policy documents and governance frameworks for loopholes, ambiguity, and adversarial exploitability.',
-    tags: ['Python', 'Policy AI', 'Red-Teaming', 'Governance'],
-    link: null,
-    githubUrl: 'https://github.com/Ajaitly7/redteam-policy-analyzer',
     status: 'active',
   },
 ]
@@ -259,20 +322,91 @@ export const research = {
         'Multi-Agent AI Frameworks for Clinical Diagnosis Support: Benchmarking LLM Reasoning with Sleep Disorders as a Testbed',
       venue: 'IEEE ICHI 2026',
       authors:
-        'Aarushi Jaitly, Helom Berhane, Deepa Burman MD, Anand Rao, Ramayya Krishnan, Rema Padman — Carnegie Mellon University & UPMC',
-      status: 'accepted',
+        'Aarushi Jaitly, Helom Berhane, Deepa Burman MD, Anand Rao, Ramayya Krishnan, Rema Padman. Carnegie Mellon University & UPMC',
+      status: 'submitted',
       abstract:
-        'This paper presents a multi-agent AI framework for clinical decision support using sleep disorder management as a controlled testbed. The framework introduces three components: (1) a combinatorial synthetic patient persona corpus of 224 profiles spanning clinically realistic comorbidity and etiology combinations; (2) 24-month longitudinal care pathway modeling across six clinically spaced episodes; and (3) a knowledge retrieval pipeline restricted to nine pre-approved medical sources, supporting a TEVV methodology. A pilot evaluation benchmarks five frontier LLMs (GPT-4o, Claude 3.5 Sonnet, Gemini 1.5 Pro, DeepSeek-V2, Llama 3 70B) in the Doctor Agent role. All five converged on plausible diagnoses, yet none replicated the differential diagnostic reasoning used by the physician benchmark — a gap that directly motivates the multi-agent architecture. Funded by NIST (Federal Award ID 60NANB24D231).',
+        'This paper presents a multi-agent AI framework for clinical decision support using sleep disorder management as a controlled testbed. The framework introduces three components: (1) a combinatorial synthetic patient persona corpus of 224 profiles spanning clinically realistic comorbidity and etiology combinations; (2) 24-month longitudinal care pathway modeling across six clinically spaced episodes; and (3) a knowledge retrieval pipeline restricted to nine pre-approved medical sources, supporting a TEVV methodology. A pilot evaluation benchmarks five frontier LLMs (GPT-4o, Claude 3.5 Sonnet, Gemini 1.5 Pro, DeepSeek-V2, Llama 3 70B) in the Doctor Agent role. All five converged on plausible diagnoses, yet none replicated the differential diagnostic reasoning used by the physician benchmark, a gap that directly motivates the multi-agent architecture. Working paper submitted to IEEE ICHI 2026; funded by NIST (Federal Award ID 60NANB24D231) & CMU AIMSEC.',
       link: null,
       pdfPath: '/papers/ieee-ichi-2026.pdf',
       year: 2026,
     },
   ],
+  // Research & policy experience, the AI-safety-aligned track
+  safetyWork: [
+    {
+      icon: 'ShieldAlert',
+      title: 'NIST AI Red-Teaming & Governance',
+      role: 'AI Safety Researcher',
+      period: 'Aug 2025 – Dec 2025',
+      description:
+        'Assessed 60+ vulnerabilities in production LLMs through adversarial testing; identified policy non-compliances across bias mitigation, fairness, trust, safety, and explainability, translating findings into actionable NIST AI RMF recommendations.',
+      tags: ['Adversarial Testing', 'NIST AI RMF', 'LLM Safety'],
+    },
+    {
+      icon: 'Scale',
+      title: 'GAO, Consumer Health Data Privacy',
+      role: 'Privacy & AI Governance Researcher',
+      period: 'Jan 2026 – May 2026',
+      description:
+        'A CMU capstone contract for the U.S. Government Accountability Office: a multi-regime gap analysis across 10+ frameworks (HIPAA, GDPR, NIST AI RMF, CCPA) examining the biometric-data lifecycle in consumer wearables, producing 5 congressional recommendations on consent reform.',
+      tags: ['AI Policy', 'GAO', 'Regulatory Analysis'],
+      pdfUrl: '/papers/gao-smartwatch-capstone.pdf',
+    },
+    {
+      icon: 'GraduationCap',
+      title: 'BlueDot Impact, Technical AI Safety',
+      role: 'Fellow',
+      period: '2025',
+      description:
+        "Completed BlueDot Impact's 6-unit technical AI safety curriculum covering the alignment problem, training techniques for safer models, evaluations used by frontier labs (Anthropic, OpenAI, Google DeepMind, Meta), mechanistic interpretability, and harm minimization.",
+      tags: ['Alignment', 'Interpretability', 'Evals'],
+    },
+  ],
   essays: [],
 }
 
+export const skills = {
+  Technical: [
+    'Python', 'PyTorch', 'TensorFlow', 'Scikit-learn', 'SQL', 'R',
+    'RAG Pipelines', 'Multi-Agent Systems', 'Model Evaluation', 'Tableau', 'Power BI',
+    'Matplotlib', 'Plotly', 'Statistical Analysis',
+  ],
+  'AI Governance & Policy': [
+    'Responsible AI', 'Model Governance', 'NIST AI RMF', 'EU AI Act', 'US EO 14110',
+    'OECD AI Principles', 'TEVV Methodology', 'Adversarial Testing',
+    'Algorithmic Accountability', 'Governance Gap Analysis', 'Regulatory Analysis',
+  ],
+}
+
+// Trainings roster + headline counts
+export const trainingStats = [
+  { value: '17', label: 'Training modules completed' },
+  { value: '25+', label: 'Tools & frameworks' },
+  { value: '6', label: 'Unit AI-safety fellowship' },
+]
+
+export const trainings = [
+  { n: '01', title: 'The Alignment Problem', src: 'BlueDot Impact' },
+  { n: '02', title: 'Training Techniques for Safer Models', src: 'BlueDot Impact' },
+  { n: '03', title: 'Frontier-Lab Safety Evaluations', src: 'BlueDot Impact' },
+  { n: '04', title: 'Mechanistic Interpretability', src: 'BlueDot Impact' },
+  { n: '05', title: 'Harm Minimization Strategies', src: 'BlueDot Impact' },
+  { n: '06', title: 'Technical AI Safety Capstone', src: 'BlueDot Impact' },
+  { n: '07', title: 'Responsible AI', src: 'Carnegie Mellon' },
+  { n: '08', title: 'AI and Emerging Economies', src: 'Carnegie Mellon' },
+  { n: '09', title: 'AI, Gender, and Ethics', src: 'Carnegie Mellon' },
+  { n: '10', title: 'Inclusivity & Representation in Design', src: 'Carnegie Mellon' },
+  { n: '11', title: 'Ethics in Brand Identity', src: 'Carnegie Mellon' },
+  { n: '12', title: 'Navigating the Gig Economy', src: 'Carnegie Mellon' },
+  { n: '13', title: 'Ethics of User Experience Design', src: 'Carnegie Mellon' },
+  { n: '14', title: 'Intelligent Machines (Emerging Technologies)', src: 'Carnegie Mellon' },
+  { n: '15', title: 'Accessibility for the Ageing', src: 'Carnegie Mellon' },
+  { n: '16', title: 'Ethics in Product Design', src: 'Carnegie Mellon' },
+  { n: '17', title: 'Ethics of Innovation', src: 'Carnegie Mellon' },
+]
+
 export const contact = {
-  line: "Building something interesting? Let's talk.",
+  line: "Building something at the frontier? Let's talk.",
   links: [
     { label: 'Email', href: 'mailto:aarushijaitly@gmail.com', icon: 'Mail' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/aarushijaitly/', icon: 'Linkedin' },

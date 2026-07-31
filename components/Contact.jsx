@@ -20,7 +20,7 @@ export default function Contact() {
             Contact
           </p>
 
-          <h2 className="text-3xl md:text-5xl font-bold text-zinc-900 dark:text-zinc-50 mb-4 max-w-2xl mx-auto leading-tight text-balance">
+          <h2 className="font-display text-4xl md:text-6xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50 mb-4 max-w-2xl mx-auto leading-[1.05] text-balance">
             {contact.line}
           </h2>
 

@@ -3,8 +3,8 @@ import { ArrowLeft, ExternalLink, Github, Star, FileText } from 'lucide-react'
 import { projects, siteConfig } from '@/data/content'
 
 export const metadata = {
-  title: `Projects — ${siteConfig.name}`,
-  description: 'All projects by Aarushi Jaitly — from AI safety research to regulatory intelligence.',
+  title: `Projects · ${siteConfig.name}`,
+  description: 'All projects by Aarushi Jaitly, from AI safety research to regulatory intelligence.',
 }
 
 const statusColors = {
@@ -41,7 +41,7 @@ export default function ProjectsPage() {
             Projects
           </h1>
           <p className="text-zinc-500 dark:text-zinc-400 text-lg leading-relaxed">
-            Research, products, and experiments — things I&apos;ve built or shipped.
+            Research, products, and experiments. Things I&apos;ve built or shipped.
           </p>
         </div>
 
