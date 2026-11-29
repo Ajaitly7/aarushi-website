@@ -111,7 +111,8 @@
     return fetch(url, c?{signal:c.signal}:{}).then(function(r){ clearTimeout(t); if(!r.ok) throw new Error(r.status); return r.text(); });
   }
   function loadPosts(){
-    var tries = [FEED, 'https://api.allorigins.win/raw?url='+encodeURIComponent(FEED)];
+    /* 1) the site's own server route (no browser restrictions), 2) Substack directly, 3) a public relay */
+    var tries = ['/api/substack', FEED, 'https://api.allorigins.win/raw?url='+encodeURIComponent(FEED)];
     return tries.reduce(function(p,u){
       return p.catch(function(){ return withTimeout(u).then(function(t){ var l=parseFeed(t); if(!l.length) throw new Error('empty'); return l; }); });
     }, Promise.reject()).catch(function(){ return SNAPSHOT.slice(); });
