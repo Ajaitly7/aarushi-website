@@ -37,6 +37,7 @@
     var el = h ? document.getElementById(h) : null;
     var view = el ? (el.classList.contains('view') ? el : el.closest('.view')) : $('#home');
     show(view || $('#home'));
+    fbFit();
     if(!el || el.classList.contains('view')){ window.scrollTo({top:0,behavior:'instant'}); }
     else { setTimeout(function(){ el.scrollIntoView(); }, 30); }
     markActive(view && view.id!=='home' ? view.id : null);
@@ -56,7 +57,7 @@
     $$('.links a[data-k]').forEach(function(a){a.classList.toggle('act', a.getAttribute('data-k')===k)});
   }
   /* highlight the section being read on the home view */
-  var spyIds = ['about','journey','book','experience','regulus','reading'];
+  var spyIds = ['about','book','experience','regulus','reading'];
   if('IntersectionObserver' in window){
     var spy = new IntersectionObserver(function(es){
       if(!$('#home').classList.contains('on')) return;
@@ -202,6 +203,132 @@
     input.addEventListener('input', sync);
     input.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); sync(); a.click(); } });
   });
+
+
+  /* ---------- journey flip book ---------- */
+  var FB = {built:false, pos:0, leaves:[], N:0, ready:false};
+  function fbCover(){
+    return '<div class="cover-in"><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.8 6.2 5.8 11.2 12 12-6.2.8-11.2 5.8-12 12-.8-6.2-5.8-11.2-12-12C6.2 11.2 11.2 6.2 12 0z"/></svg>'
+      + '<span class="mono">A short book</span><h2>How I got into AI safety</h2>'
+      + '<img class="pc-c" src="/site/images/aarushi.jpg" alt="">'
+      + '<span class="script">Aarushi Jaitly</span><span class="open">Open the book →</span></div>';
+  }
+  function fbToc(items){
+    var li = items.slice(1).map(function(it,i){
+      return '<li><button type="button" data-fb="'+(i+2)+'"><span class="n">'+('0'+(i+1)).slice(-2)+'</span>'+esc(it.getAttribute('data-title')||'')+'</button></li>';
+    }).join('');
+    return '<div class="toc-pg"><span class="mono">Contents</span><h3>What\'s inside</h3><ol class="toc">'+li+'</ol></div>';
+  }
+  function fbBuild(){
+    if(FB.built) return;
+    var src = $('#fb-src'), book = $('#fb-book'); if(!src || !book) return;
+    var items = $$('.jch', src); var N = items.length - 1; FB.N = N;
+    for(var i=0;i<N+2;i++){
+      var leaf = document.createElement('div'); leaf.className = 'leaf';
+      var f = document.createElement('div'); f.className = 'face f';
+      var b = document.createElement('div'); b.className = 'face b';
+      if(i===0){
+        f.classList.add('cover'); f.innerHTML = fbCover(); f.setAttribute('role','button'); f.setAttribute('tabindex','0'); f.setAttribute('aria-label','Open the book');
+        b.innerHTML = fbToc(items);
+      } else {
+        f.appendChild($('.ctext', items[i-1]).cloneNode(true));
+        if(i<=N) b.appendChild($('.plate', items[i]).cloneNode(true));
+      }
+      if(i>0 && i<N+1){ f.insertAdjacentHTML('beforeend','<button class="edge n" type="button" tabindex="-1" aria-label="Next page"></button>'); }
+      if(i<=N){ b.insertAdjacentHTML('beforeend','<button class="edge p" type="button" tabindex="-1" aria-label="Previous page"></button>'); }
+      leaf.appendChild(f); leaf.appendChild(b); book.appendChild(leaf); FB.leaves.push(leaf);
+    }
+    var L = FB.leaves.length;
+    FB.leaves.forEach(function(lf,i){ lf.style.zIndex = L - i; });
+    /* dots */
+    var dots = $('#fb-dots');
+    dots.innerHTML = '';
+    for(var d=0; d<=N+1; d++){
+      var bt = document.createElement('button'); bt.type='button'; bt.setAttribute('data-fb', d);
+      bt.setAttribute('aria-label', d===0 ? 'Cover' : d===1 ? 'Contents' : 'Chapter '+(d-1));
+      dots.appendChild(bt);
+    }
+    FB.built = true; fbUI();
+  }
+  function fbLabel(p){
+    if(p===0) return 'Cover';
+    if(p===1) return 'Contents and preface';
+    var it = $$('.jch', $('#fb-src'))[p-1];
+    return 'Chapter '+(p-1)+' of '+FB.N+' · '+(it ? it.getAttribute('data-title') : '');
+  }
+  function fbUI(){
+    var p = FB.pos;
+    $('#fb-label').textContent = fbLabel(p);
+    $$('#fb-dots button').forEach(function(b,i){ b.classList.toggle('on', i===p); });
+    $('#fb-prev').disabled = (p===0);
+    var nx = $('#fb-next'); nx.disabled = (p===FB.N+1);
+    nx.firstChild.nodeValue = (p===0 ? 'Open the book →' : 'Turn the page →');
+    $('#fb-book').classList.toggle('closed', p===0);
+  }
+  function fbSettle(leaf, i){
+    var L = FB.leaves.length;
+    leaf.style.zIndex = leaf.classList.contains('fl') ? (i+1) : (L - i);
+  }
+  function fbGo(p){
+    if(!FB.built) return;
+    p = Math.max(0, Math.min(FB.N+1, p));
+    var from = FB.pos; if(p===from) return;
+    FB.pos = p;
+    var L = FB.leaves.length;
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    FB.leaves.forEach(function(leaf,i){
+      var should = i < p, is = leaf.classList.contains('fl');
+      if(should === is) return;
+      clearTimeout(leaf._t);
+      var gap = Math.abs(i - Math.min(from,p));
+      var delay = reduce ? 0 : Math.min(gap*0.07, 0.5);
+      leaf.style.transitionDelay = delay+'s';
+      leaf.style.zIndex = 300 + (should ? i : (L - i));
+      leaf.classList.toggle('fl', should);
+      leaf._t = setTimeout(function(){ fbSettle(leaf,i); }, reduce ? 20 : 1200 + delay*1000);
+    });
+    fbUI();
+  }
+  function fbFit(){
+    var j = $('#journey'); if(!j) return;
+    var wide = window.innerWidth >= 920;
+    j.classList.toggle('fb-on', wide);
+    var ctrl = $('#fb-ctrl'); if(ctrl) ctrl.hidden = !wide;
+    if(!wide || !j.classList.contains('on')) return;
+    fbBuild();
+    var hold = $('#fb-hold'), sc = $('#fb-scale'); if(!hold || !sc) return;
+    var w = hold.clientWidth; if(!w) return;
+    var s = Math.min(1, w/1000), off = (w - 1000*s)/2;
+    sc.style.transform = 'translateX('+off+'px) scale('+s+')';
+    hold.style.height = (660*s + 44)+'px';
+  }
+  window.addEventListener('resize', fbFit);
+  document.addEventListener('click', function(e){
+    var t = e.target; if(!t || !t.closest) return;
+    var g = t.closest('[data-fb]'); if(g && FB.built){ fbGo(+g.getAttribute('data-fb')); return; }
+    if(t.closest('#fb-prev')){ fbGo(FB.pos-1); return; }
+    if(t.closest('#fb-next')){ fbGo(FB.pos+1); return; }
+    if(t.closest('.edge.n')){ fbGo(FB.pos+1); return; }
+    if(t.closest('.edge.p')){ fbGo(FB.pos-1); return; }
+    if(t.closest('.face.cover') && FB.pos===0){ fbGo(1); }
+  });
+  document.addEventListener('keydown', function(e){
+    var j = $('#journey');
+    if(!j || !j.classList.contains('on') || !j.classList.contains('fb-on') || !FB.built) return;
+    if(e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    if(e.key==='ArrowRight'){ fbGo(FB.pos+1); }
+    else if(e.key==='ArrowLeft'){ fbGo(FB.pos-1); }
+    else if((e.key==='Enter'||e.key===' ') && e.target && e.target.classList && e.target.classList.contains('cover') && FB.pos===0){ e.preventDefault(); fbGo(1); }
+  });
+  (function(){
+    var hold = $('#fb-hold'), x0 = null, y0 = 0;
+    if(!hold) return;
+    hold.addEventListener('pointerdown', function(e){ if(e.pointerType==='mouse') return; x0 = e.clientX; y0 = e.clientY; });
+    hold.addEventListener('pointerup', function(e){
+      if(x0===null) return; var dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
+      if(Math.abs(dx) > 60 && Math.abs(dy) < 80){ fbGo(FB.pos + (dx<0 ? 1 : -1)); }
+    });
+  })();
 
   /* ---------- start ---------- */
   renderPosts();
