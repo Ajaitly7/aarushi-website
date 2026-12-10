@@ -57,7 +57,7 @@
     $$('.links a[data-k]').forEach(function(a){a.classList.toggle('act', a.getAttribute('data-k')===k)});
   }
   /* highlight the section being read on the home view */
-  var spyIds = ['about','book','experience','regulus','reading'];
+  var spyIds = ['about','experience','book','regulus','reading'];
   if('IntersectionObserver' in window){
     var spy = new IntersectionObserver(function(es){
       if(!$('#home').classList.contains('on')) return;

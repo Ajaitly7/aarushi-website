@@ -589,3 +589,42 @@ footer a{opacity:.85}
 }
 .chapters [data-fb]{display:none}
 #journey .page-hero h1{font-size:clamp(2.6rem,7vw,5.4rem)}
+
+/* ===== AI safety work and principles ===== */
+.safety{background:var(--paper)}
+.sw{margin-top:2.4rem;border-top:2px solid var(--ink)}
+.sw-row{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.5fr) minmax(0,1.2fr);gap:clamp(16px,3vw,40px);padding:1.6rem 0;border-bottom:1px solid var(--line);transition:background .25s}
+.sw-row:not(.sw-head):hover{background:color-mix(in srgb,var(--bright) 28%,transparent)}
+.sw-head{padding:.7rem 0;font-family:var(--f-mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--deep);border-bottom:2px solid var(--ink)}
+.sw-a .mono{color:var(--deep)}
+.sw-a h3{font-size:1.45rem;margin:.35rem 0 .4rem}
+.sw-a small{font-size:.88rem;opacity:.75}
+.sw-row p{font-size:1rem}
+.sw-i{border-left:3px solid var(--deep);padding-left:1rem}
+.sw-i b{font-family:var(--f-display);font-size:1.2rem;color:var(--deep)}
+.pl{list-style:none;counter-reset:p;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:2rem 2.6rem;margin-top:2.6rem}
+.pl li{counter-increment:p;padding-top:1.1rem;border-top:1.5px solid color-mix(in srgb,var(--bright) 55%,transparent)}
+.pl li::before{content:counter(p);font-family:var(--f-script);font-weight:700;font-size:2rem;color:var(--bright);line-height:1}
+.pl h3{font-size:1.4rem;margin:.3rem 0 .5rem;color:var(--paper)}
+.pl p{opacity:.9;font-size:1rem}
+.push .fit-cta{margin-top:2.6rem}
+@media(max-width:820px){
+  .sw-head{display:none}
+  .sw-row{grid-template-columns:minmax(0,1fr);gap:.8rem}
+}
+/* review aid */
+
+/* v2: case-study walk-through and timeline */
+.walk{list-style:none;display:grid;gap:10px;border:2px solid var(--ink);background:var(--bright);padding:1.2rem 1.3rem;box-shadow:6px 6px 0 var(--deep)}
+.walk li{line-height:1.5}
+.walk b{font-family:var(--f-display);font-weight:800}
+.tl{list-style:none;display:grid;gap:0;border-left:2px solid var(--ink);margin-left:.4rem}
+.tl li{display:grid;grid-template-columns:7.5rem 1fr;gap:1rem;padding:.55rem 0 .55rem 1.2rem;position:relative}
+.tl li::before{content:"";position:absolute;left:-7px;top:.95rem;width:12px;height:12px;border-radius:50%;background:var(--deep);border:2px solid var(--paper)}
+.tl .mono{color:var(--deep);white-space:nowrap;padding-top:.15rem}
+.tl p{margin:0}
+.cs-body .chips{display:flex;flex-wrap:wrap;gap:.5rem}
+@media (max-width:600px){.tl li{grid-template-columns:1fr;gap:.1rem}}
+/* v5: longer course list wraps beside the photo */
+.course-row{flex-direction:row;flex-wrap:wrap;gap:6px;width:260px}
+.course-row span{font-size:.72rem;padding:.22rem .65rem}
